@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { MembershipName } from '../composables/memberships'
 
 // ownersLoaded: the owners list was fetched, so no other owners means there are none.
 const props = defineProps<{
@@ -14,7 +15,7 @@ const tooltipOpen = ref(false)
 const tooltipId = useId()
 
 const listFormat = new Intl.ListFormat('en', { type: 'conjunction' })
-const isOwner = computed(() => props.membershipName === 'Owner')
+const isOwner = computed(() => props.membershipName === MembershipName.Owner)
 const hasOtherMembers = computed(() => Object.keys(props.otherMemberNames).length > 0)
 
 // A single owner of someone else's resource, with no other members, is a plain badge below.

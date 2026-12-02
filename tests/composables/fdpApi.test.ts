@@ -134,6 +134,26 @@ describe('resource operations', () => {
     })
   })
 
+  it('names the PUT after the prefix, and has none for the root without PUT /', async () => {
+    vi.stubGlobal('fetch', mockApiFetch(okJson(), resourceApiDocs))
+    const { putOperationId } = await import('../../src/composables/fdpApi')
+    expect(await putOperationId({ resourceType: 'catalog', id: 'abc' })).toBe('putCatalog')
+    expect(await putOperationId(null)).toBeNull()
+  })
+
+  it('reads the root PUT from the api-docs', async () => {
+    const mockOperationId = 'mockRootPutOperation'
+    vi.stubGlobal(
+      'fetch',
+      mockApiFetch(okJson(), {
+        openapi: '3.0.1',
+        paths: { '/': { put: { operationId: mockOperationId } } },
+      }),
+    )
+    const { putOperationId } = await import('../../src/composables/fdpApi')
+    expect(await putOperationId(null)).toBe(mockOperationId)
+  })
+
   it('refuses an unadvertised operation even if a conventional endpoint path exists', async () => {
     const handleRequest = vi.fn(okJson(meta))
     vi.stubGlobal(
