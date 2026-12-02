@@ -10,7 +10,7 @@ import { useAuth } from './useAuth'
 export function useMeta(resource: Ref<ResourceIdentifier>) {
   const { isLoggedIn, isAdmin } = useAuth()
   const membershipName = ref<string | null>(null)
-  const hasWrite = ref(false)
+  const hasWritePermission = ref(false)
   const putOperation = ref<string | null>(null)
   // Whether meta loaded for the current resource, so canEdit is final.
   const loaded = ref(false)
@@ -18,7 +18,7 @@ export function useMeta(resource: Ref<ResourceIdentifier>) {
   const canEdit = computed(
     () =>
       loaded.value &&
-      (isAdmin.value || hasWrite.value) &&
+      (isAdmin.value || hasWritePermission.value) &&
       putOperation.value !== null &&
       isOperationOffered(putOperation.value),
   )
@@ -31,7 +31,7 @@ export function useMeta(resource: Ref<ResourceIdentifier>) {
         cancelled = true
       })
       membershipName.value = null
-      hasWrite.value = false
+      hasWritePermission.value = false
       putOperation.value = null
       loaded.value = false
       error.value = null
@@ -44,7 +44,7 @@ export function useMeta(resource: Ref<ResourceIdentifier>) {
         if (cancelled) return
         const membership = resourceMeta.member?.membership
         membershipName.value = membership?.name ?? null
-        hasWrite.value = membership?.permissions.some(({ code }) => code === 'W') ?? false
+        hasWritePermission.value = membership?.permissions.some(({ code }) => code === 'W') ?? false
         putOperation.value = operationId
         loaded.value = true
       } catch (err) {
