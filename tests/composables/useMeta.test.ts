@@ -146,7 +146,7 @@ describe('useMeta canEdit', () => {
 
   it('allows members with W when the PUT is advertised', async () => {
     offered.add('putcatalog')
-    const { canEdit, loaded } = await editAccess(metaWith('Owner', ['C', 'W', 'D', 'A']))
+    const { canEdit, loaded } = await editAccess(metaWith('Custom role', ['W']))
     expect(loaded.value).toBe(true)
     expect(canEdit.value).toBe(true)
   })

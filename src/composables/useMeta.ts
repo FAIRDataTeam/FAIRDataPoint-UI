@@ -1,6 +1,7 @@
 import { computed, ref, watch, type Ref } from 'vue'
 import { fetchMeta, putOperationId, type ResourceIdentifier } from './fdpApi'
 import { isOperationOffered } from './apiDocs'
+import { PermissionCode } from './memberships'
 import { useAuth } from './useAuth'
 
 /**
@@ -44,7 +45,8 @@ export function useMeta(resource: Ref<ResourceIdentifier>) {
         if (cancelled) return
         const membership = resourceMeta.member?.membership
         membershipName.value = membership?.name ?? null
-        hasWritePermission.value = membership?.permissions.some(({ code }) => code === 'W') ?? false
+        hasWritePermission.value =
+          membership?.permissions.some(({ code }) => code === PermissionCode.Write) ?? false
         putOperation.value = operationId
         loaded.value = true
       } catch (err) {

@@ -1,5 +1,6 @@
 import { computed, ref, watch, type Ref } from 'vue'
 import { fetchMembers, type ResourceIdentifier, type ResourceMember } from './fdpApi'
+import { MembershipName } from './memberships'
 import { useAuth } from './useAuth'
 
 /**
@@ -22,14 +23,16 @@ export function useMembers(resource: Ref<ResourceIdentifier>) {
   )
   const fullName = ({ user }: ResourceMember) => `${user.firstName} ${user.lastName}`
   const otherOwnerNames = computed(() =>
-    otherMembers.value.filter((member) => member.membership.name === 'Owner').map(fullName),
+    otherMembers.value
+      .filter((member) => member.membership.name === MembershipName.Owner)
+      .map(fullName),
   )
   // Non-owners by membership, e.g. { 'Data Provider': ['Marie Curie'] }.
   const otherMemberNames = computed(() => {
     const byMembership: Record<string, string[]> = {}
     for (const member of otherMembers.value) {
       const { name } = member.membership
-      if (name !== 'Owner') (byMembership[name] ??= []).push(fullName(member))
+      if (name !== MembershipName.Owner) (byMembership[name] ??= []).push(fullName(member))
     }
     return byMembership
   })
