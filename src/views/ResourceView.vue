@@ -54,7 +54,7 @@ const showMembershipBadge = computed(
 )
 
 const router = useRouter()
-const { deleteAvailable } = useDeleteResource(resource)
+const { canDelete } = useDeleteResource(resource)
 const deleteError = ref<string | null>(null)
 const deleting = ref(false)
 
@@ -150,13 +150,13 @@ const {
                   :resource-type="resource?.resourceType ?? null"
                 />
               </div>
-              <div v-if="canEdit || deleteAvailable" class="resource-actions">
+              <div v-if="canEdit || canDelete" class="resource-actions">
                 <router-link v-if="canEdit" :to="editPath" class="resource-action">
                   <IconEdit />
                   Edit
                 </router-link>
                 <button
-                  v-if="deleteAvailable"
+                  v-if="canDelete"
                   type="button"
                   class="resource-action resource-action--danger"
                   :disabled="deleting"

@@ -25,21 +25,21 @@ beforeEach(() => {
 describe('useDeleteResource', () => {
   it('offers Delete to admins when the delete operation is advertised', () => {
     auth.isAdmin.value = true
-    expect(useDeleteResource(ref(catalog)).deleteAvailable.value).toBe(true)
+    expect(useDeleteResource(ref(catalog)).canDelete.value).toBe(true)
   })
 
   it('does not offer Delete to non-admins', () => {
-    expect(useDeleteResource(ref(catalog)).deleteAvailable.value).toBe(false)
+    expect(useDeleteResource(ref(catalog)).canDelete.value).toBe(false)
   })
 
   it('never offers Delete on the root', () => {
     auth.isAdmin.value = true
-    expect(useDeleteResource(ref(null)).deleteAvailable.value).toBe(false)
+    expect(useDeleteResource(ref(null)).canDelete.value).toBe(false)
   })
 
   it('does not offer Delete when the type has no delete operation', () => {
     auth.isAdmin.value = true
     const dataset = ref<ResourceIdentifier>({ resourceType: 'dataset', id: 'abc' })
-    expect(useDeleteResource(dataset).deleteAvailable.value).toBe(false)
+    expect(useDeleteResource(dataset).canDelete.value).toBe(false)
   })
 })
