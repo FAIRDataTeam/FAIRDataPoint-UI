@@ -1,7 +1,7 @@
 import { ref, computed } from 'vue'
-import { fetchToken, fetchUser } from './fdpApi'
-import { isOperationOffered } from './apiDocs'
-import { setAuthToken } from './fetchUtils'
+import { fetchToken, fetchUser } from '../api/fdpApi'
+import { isOperationOffered } from '../api/apiDocs'
+import { setAuthToken } from '../api/fetchUtils'
 
 // Mirrors UserDTO from the backend; role values come from the UserRole enum: ADMIN, USER.
 export type User = {

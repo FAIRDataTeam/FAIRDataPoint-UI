@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-vi.mock('../../src/composables/fetchUtils', () => ({
+vi.mock('../../src/api/fetchUtils', () => ({
   fetchRdfTurtle: vi.fn(),
   fetchJSON: vi.fn(),
   request: vi.fn(),
@@ -24,7 +24,7 @@ async function importFresh(options: {
   apiDocsImpl?: (url: string) => Promise<unknown>
   docsPageImpl?: (url: string) => Promise<Response>
 }) {
-  const fetchUtils = await import('../../src/composables/fetchUtils')
+  const fetchUtils = await import('../../src/api/fetchUtils')
   vi.mocked(fetchUtils.fetchRdfTurtle).mockReset()
   vi.mocked(fetchUtils.fetchJSON).mockReset()
   vi.mocked(fetchUtils.request).mockReset()
@@ -46,7 +46,7 @@ async function importFresh(options: {
         throw new Error(`No docs-page fixture for URL: ${url}`)
       }),
   )
-  return { fetchUtils, apiDocs: await import('../../src/composables/apiDocs') }
+  return { fetchUtils, apiDocs: await import('../../src/api/apiDocs') }
 }
 
 beforeEach(() => {

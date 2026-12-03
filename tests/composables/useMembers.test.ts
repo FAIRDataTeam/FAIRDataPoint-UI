@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { effectScope, nextTick, ref, type EffectScope } from 'vue'
 import { useMembers } from '../../src/composables/useMembers'
-import { fetchMembers, type ResourceMember } from '../../src/composables/fdpApi'
+import { fetchMembers, type ResourceMember } from '../../src/api/fdpApi'
 
 const auth = vi.hoisted(() => ({
   isLoggedIn: { value: false },
@@ -9,7 +9,7 @@ const auth = vi.hoisted(() => ({
   user: { value: null as { uuid: string } | null },
 }))
 
-vi.mock('../../src/composables/fdpApi', () => ({ fetchMembers: vi.fn() }))
+vi.mock('../../src/api/fdpApi', () => ({ fetchMembers: vi.fn() }))
 vi.mock('../../src/composables/useAuth', async () => {
   const { ref } = await import('vue')
   auth.isLoggedIn = ref(false)

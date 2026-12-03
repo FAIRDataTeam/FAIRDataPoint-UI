@@ -2,7 +2,7 @@
 import { ref, watch, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { internalHref } from '../composables/urlUtils'
-import { searchResources } from '../composables/fdpApi'
+import { searchResources } from '../api/fdpApi'
 
 type SearchResult = {
   uri: string

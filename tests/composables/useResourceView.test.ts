@@ -4,9 +4,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { effectScope, reactive, type EffectScope } from 'vue'
 import { useRoute } from 'vue-router'
 import { useResourceView } from '../../src/composables/useResourceView'
-import { fetchRdfTurtle } from '../../src/composables/fetchUtils'
+import { fetchRdfTurtle } from '../../src/api/fetchUtils'
 
-vi.mock('../../src/composables/fetchUtils', () => ({ fetchRdfTurtle: vi.fn() }))
+vi.mock('../../src/api/fetchUtils', () => ({ fetchRdfTurtle: vi.fn() }))
 
 // Mock useRoute.
 vi.mock('vue-router', () => ({

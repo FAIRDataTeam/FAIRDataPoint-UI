@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
-import { fetchUser, updateUser, updateUserPassword } from '../composables/fdpApi'
+import { fetchUser, updateUser, updateUserPassword } from '../api/fdpApi'
 import {
   createUser,
   createUserAvailable,

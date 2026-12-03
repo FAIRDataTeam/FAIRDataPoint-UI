@@ -3,8 +3,8 @@ import {
   fetchUsers as apiFetchUsers,
   createUser as apiCreateUser,
   deleteUser as apiDeleteUser,
-} from './fdpApi'
-import { isOperationOffered } from './apiDocs'
+} from '../api/fdpApi'
+import { isOperationOffered } from '../api/apiDocs'
 
 /** Drives the "Users" menu link; the /users route guard checks the same operation. */
 export const getUsersAvailable = computed(() => isOperationOffered('getUsers'))

@@ -11,7 +11,7 @@ import {
   resolveSubjectUri,
   parseTurtle,
 } from './rdfUtils'
-import { fetchRdfTurtle } from './fetchUtils'
+import { fetchRdfTurtle } from '../api/fetchUtils'
 
 export type ChildSummary = {
   uri: string

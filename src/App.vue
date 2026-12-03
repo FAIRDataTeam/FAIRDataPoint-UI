@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { RouterView, useRouter } from 'vue-router'
 import { useAuth, loginAvailable } from './composables/useAuth'
 import { searchAvailable } from './composables/useSearch'
-import { htmlApiDocsUrl, jsonApiDocsUrl, apiDocsSettled } from './composables/apiDocs'
+import { htmlApiDocsUrl, jsonApiDocsUrl, apiDocsSettled } from './api/apiDocs'
 import UserMenu from './components/UserMenu.vue'
 import { getBaseUrl } from '@/composables/urlUtils.ts'
 

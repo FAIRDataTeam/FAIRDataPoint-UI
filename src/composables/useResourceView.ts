@@ -15,7 +15,7 @@ import {
 } from './rdfUtils'
 import { useRdfLoader, type ChildSummary } from './useRdfLoader'
 import { getBaseUrl } from './urlUtils'
-import type { ResourceIdentifier } from './fdpApi'
+import type { ResourceIdentifier } from '../api/fdpApi'
 
 export type { ChildSummary }
 

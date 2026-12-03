@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { ref } from 'vue'
 import { useDeleteResource } from '../../src/composables/useDeleteResource'
-import type { ResourceIdentifier } from '../../src/composables/fdpApi'
+import type { ResourceIdentifier } from '../../src/api/fdpApi'
 
 const auth = vi.hoisted(() => ({ isAdmin: { value: false } }))
 
@@ -10,7 +10,7 @@ vi.mock('../../src/composables/useAuth', async () => {
   auth.isAdmin = ref(false)
   return { useAuth: () => auth }
 })
-vi.mock('../../src/composables/apiDocs', () => ({
+vi.mock('../../src/api/apiDocs', () => ({
   // Like the backend's api-docs, which also offer deleting the root.
   isOperationOffered: (operationId: string) =>
     ['deleteCatalog', 'deleteFAIR Data Point'].includes(operationId),

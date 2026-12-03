@@ -1,6 +1,6 @@
 import type { RouteLocationNormalized } from 'vue-router'
 import { useAuth } from '@/composables/useAuth'
-import { apiDocsReady, isOperationOffered } from '@/composables/apiDocs'
+import { apiDocsReady, isOperationOffered } from '@/api/apiDocs'
 
 declare module 'vue-router' {
   interface RouteMeta {
