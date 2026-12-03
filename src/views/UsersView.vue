@@ -7,7 +7,7 @@ import {
   createUserAvailable,
   deleteUserAvailable,
 } from '../composables/useUsers'
-import { avatarColor } from '../composables/useAuth'
+import { avatarColor } from '../utils/avatar'
 import type { User } from '../composables/useAuth'
 import IconTrash from '../assets/icons/trash.svg?component'
 
