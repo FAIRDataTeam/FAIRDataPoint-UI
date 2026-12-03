@@ -2,7 +2,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { useAuth, getUserCurrentAvailable } from '../composables/useAuth'
-import { getUsersAvailable } from '../composables/useUsers'
+import { getUsersAvailable } from '../api/fdpApi'
 import { avatarColor, userInitials } from '../utils/avatar'
 import IconUsers from '../assets/icons/users.svg?component'
 import IconUserEdit from '../assets/icons/user-edit.svg?component'
