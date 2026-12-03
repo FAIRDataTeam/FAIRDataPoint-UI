@@ -1,8 +1,8 @@
 import { ref } from 'vue'
 import { fetchRdfTurtle, fetchJSON, request } from './fetchUtils'
-import { parseTurtle, resolveSubjectUri, getNodeRefs } from '../composables/rdfUtils'
-import { DCAT_ENDPOINT_DESCRIPTION } from '../composables/vocabularies'
-import { getRootUri } from '../composables/urlUtils'
+import { parseTurtle, resolveSubjectUri, getNodeRefs } from '../utils/rdfUtils'
+import { DCAT_ENDPOINT_DESCRIPTION } from '../utils/vocabularies'
+import { getRootUri } from '../utils/urlUtils'
 import { configReady } from '@/config'
 
 /**

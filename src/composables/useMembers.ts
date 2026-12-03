@@ -1,6 +1,6 @@
 import { computed, ref, watch, type Ref } from 'vue'
 import { fetchMembers, type ResourceIdentifier, type ResourceMember } from '../api/fdpApi'
-import { MembershipName } from './memberships'
+import { MembershipName } from '../utils/memberships'
 import { useAuth } from './useAuth'
 
 /**

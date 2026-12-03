@@ -3,7 +3,7 @@ import { computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useResourceView } from '../composables/useResourceView'
 import { useMeta } from '../composables/useMeta'
-import { internalHref } from '../composables/urlUtils'
+import { internalHref } from '../utils/urlUtils'
 
 const { loading, error, resource, resourceUri, title, breadcrumbs, resourceLabel } =
   useResourceView()

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { isValidEmail } from '../composables/formUtils'
+import { isValidEmail } from '../utils/formUtils'
 
 const firstName = defineModel<string>('firstName', { required: true })
 const lastName = defineModel<string>('lastName', { required: true })

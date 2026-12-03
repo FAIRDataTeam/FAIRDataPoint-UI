@@ -12,9 +12,9 @@ import {
   getChildSections,
   getMetadataRows,
   uriLabel,
-} from './rdfUtils'
+} from '../utils/rdfUtils'
 import { useRdfLoader, type ChildSummary } from './useRdfLoader'
-import { getBaseUrl } from './urlUtils'
+import { getBaseUrl } from '../utils/urlUtils'
 import type { ResourceIdentifier } from '../api/fdpApi'
 
 export type { ChildSummary }

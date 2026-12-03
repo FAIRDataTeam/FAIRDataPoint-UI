@@ -5,7 +5,7 @@ import { useAuth, loginAvailable } from './composables/useAuth'
 import { searchAvailable } from './composables/useSearch'
 import { htmlApiDocsUrl, jsonApiDocsUrl, apiDocsSettled } from './api/apiDocs'
 import UserMenu from './components/UserMenu.vue'
-import { getBaseUrl } from '@/composables/urlUtils.ts'
+import { getBaseUrl } from '@/utils/urlUtils.ts'
 
 const { isLoggedIn } = useAuth()
 const router = useRouter()

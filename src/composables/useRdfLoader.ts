@@ -10,7 +10,7 @@ import {
   getArtifactUris,
   resolveSubjectUri,
   parseTurtle,
-} from './rdfUtils'
+} from '../utils/rdfUtils'
 import { fetchRdfTurtle } from '../api/fetchUtils'
 
 export type ChildSummary = {

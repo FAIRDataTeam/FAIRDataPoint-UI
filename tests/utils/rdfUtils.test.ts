@@ -13,7 +13,7 @@ import {
   getNodeRefs,
   uriLabel,
   getMetadataRows,
-} from '../../src/composables/rdfUtils'
+} from '../../src/utils/rdfUtils'
 import {
   DCT_TITLE,
   DCT_DESCRIPTION,
@@ -34,7 +34,7 @@ import {
   LDP_MEMBERSHIP_RESOURCE,
   XSD_DATE,
   XSD_DATETIME,
-} from '../../src/composables/vocabularies'
+} from '../../src/utils/vocabularies'
 
 const XSD_STRING = 'http://www.w3.org/2001/XMLSchema#string'
 

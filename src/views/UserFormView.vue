@@ -10,7 +10,7 @@ import {
 } from '../composables/useUsers'
 import { useAuth, type User } from '../composables/useAuth'
 import UserProfileFields from '../components/UserProfileFields.vue'
-import { isValidEmail } from '../composables/formUtils'
+import { isValidEmail } from '../utils/formUtils'
 
 const route = useRoute()
 const router = useRouter()

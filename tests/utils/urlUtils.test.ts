@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { isInternalUri, internalHref } from '../../src/composables/urlUtils'
+import { isInternalUri, internalHref } from '../../src/utils/urlUtils'
 
 describe('isInternalUri', () => {
   it('returns true for the base URL', () => {
