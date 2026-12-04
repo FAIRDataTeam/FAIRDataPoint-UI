@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
-import { MembershipName } from '../composables/memberships'
+import { MembershipName } from '../utils/memberships'
 
 // ownersLoaded: the owners list was fetched, so no other owners means there are none.
 const props = defineProps<{

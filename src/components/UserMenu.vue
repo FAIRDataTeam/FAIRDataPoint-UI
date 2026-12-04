@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
-import { useAuth, avatarColor, userInitials, getUserCurrentAvailable } from '../composables/useAuth'
-import { getUsersAvailable } from '../composables/useUsers'
+import { useAuth, getUserCurrentAvailable } from '../composables/useAuth'
+import { getUsersAvailable } from '../api/fdpApi'
+import { avatarColor, userInitials } from '../utils/avatar'
 import IconUsers from '../assets/icons/users.svg?component'
 import IconUserEdit from '../assets/icons/user-edit.svg?component'
 import IconLogOut from '../assets/icons/log-out.svg?component'

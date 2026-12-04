@@ -3,7 +3,7 @@ import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { Network, type Options } from 'vis-network'
 import { DataSet } from 'vis-data'
 import type { Store } from 'n3'
-import { buildGraphData, type GraphColors } from '../composables/graphUtils'
+import { buildGraphData, type GraphColors } from '../utils/graphUtils'
 
 const props = defineProps<{
   graph: Store

@@ -1,7 +1,7 @@
 import { computed, ref, watch, type Ref } from 'vue'
-import { fetchMeta, putOperationId, type ResourceIdentifier } from './fdpApi'
-import { isOperationOffered } from './apiDocs'
-import { PermissionCode } from './memberships'
+import { fetchMeta, putOperationId, type ResourceIdentifier } from '../api/fdpApi'
+import { isOperationOffered } from '../api/apiDocs'
+import { PermissionCode } from '../utils/memberships'
 import { useAuth } from './useAuth'
 
 /**

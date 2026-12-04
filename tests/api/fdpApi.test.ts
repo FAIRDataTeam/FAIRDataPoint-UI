@@ -39,7 +39,7 @@ describe('searchResources', () => {
     ]
     const mockFetch = mockApiFetch(async () => ({ ok: true, json: async () => searchResult }))
     vi.stubGlobal('fetch', mockFetch)
-    const { searchResources } = await import('../../src/composables/fdpApi')
+    const { searchResources } = await import('../../src/api/fdpApi')
     const results = await searchResources('dataset')
     expect(mockFetch).toHaveBeenCalledWith('http://localhost/search?page=0&size=20', {
       method: 'POST',
@@ -54,7 +54,7 @@ describe('searchResources', () => {
       'fetch',
       mockApiFetch(async () => ({ ok: false, status: 500 })),
     )
-    const { searchResources } = await import('../../src/composables/fdpApi')
+    const { searchResources } = await import('../../src/api/fdpApi')
     await expect(searchResources('anything')).rejects.toThrow('Search failed (HTTP 500)')
   })
 })
@@ -90,7 +90,7 @@ describe('resource operations', () => {
       throw new Error(`Unexpected request: ${url}`)
     }, resourceApiDocs)
     vi.stubGlobal('fetch', mockFetch)
-    const { fetchMeta, fetchMembers } = await import('../../src/composables/fdpApi')
+    const { fetchMeta, fetchMembers } = await import('../../src/api/fdpApi')
 
     expect(await fetchMeta(null)).toEqual(meta)
     expect(await fetchMembers(null)).toEqual(members)
@@ -105,7 +105,7 @@ describe('resource operations', () => {
       throw new Error(`Unexpected request: ${url}`)
     }, resourceApiDocs)
     vi.stubGlobal('fetch', mockFetch)
-    const { fetchMeta, fetchMembers } = await import('../../src/composables/fdpApi')
+    const { fetchMeta, fetchMembers } = await import('../../src/api/fdpApi')
 
     expect(await fetchMeta({ resourceType: 'catalog', id: 'abc' })).toEqual(meta)
     expect(await fetchMembers({ resourceType: 'catalog', id: 'abc' })).toEqual(members)
@@ -116,7 +116,7 @@ describe('resource operations', () => {
   it('supports custom prefixes and lets bindOperation encode the resource ID', async () => {
     const mockFetch = mockApiFetch(okJson(meta), resourceApiDocs)
     vi.stubGlobal('fetch', mockFetch)
-    const { fetchMeta } = await import('../../src/composables/fdpApi')
+    const { fetchMeta } = await import('../../src/api/fdpApi')
 
     await fetchMeta({ resourceType: 'researchData', id: 'a b' })
     expect(mockFetch).toHaveBeenCalledWith('http://localhost/custom-status/a%20b', getJson)
@@ -125,7 +125,7 @@ describe('resource operations', () => {
   it('deletes a typed resource through its advertised delete operation', async () => {
     const mockFetch = mockApiFetch(async () => ({ ok: true }), resourceApiDocs)
     vi.stubGlobal('fetch', mockFetch)
-    const { deleteResource } = await import('../../src/composables/fdpApi')
+    const { deleteResource } = await import('../../src/api/fdpApi')
 
     await deleteResource({ resourceType: 'catalog', id: 'abc' })
     expect(mockFetch).toHaveBeenCalledWith('http://localhost/remove/abc', {
@@ -136,7 +136,7 @@ describe('resource operations', () => {
 
   it('names the PUT after the prefix, and has none for the root without PUT /', async () => {
     vi.stubGlobal('fetch', mockApiFetch(okJson(), resourceApiDocs))
-    const { putOperationId } = await import('../../src/composables/fdpApi')
+    const { putOperationId } = await import('../../src/api/fdpApi')
     expect(await putOperationId({ resourceType: 'catalog', id: 'abc' })).toBe('putCatalog')
     expect(await putOperationId(null)).toBeNull()
   })
@@ -150,7 +150,7 @@ describe('resource operations', () => {
         paths: { '/': { put: { operationId: mockOperationId } } },
       }),
     )
-    const { putOperationId } = await import('../../src/composables/fdpApi')
+    const { putOperationId } = await import('../../src/api/fdpApi')
     expect(await putOperationId(null)).toBe(mockOperationId)
   })
 
@@ -163,7 +163,7 @@ describe('resource operations', () => {
         paths: { '/catalog/{uuid}/meta': { get: { operationId: 'someOtherOperation' } } },
       }),
     )
-    const { fetchMeta } = await import('../../src/composables/fdpApi')
+    const { fetchMeta } = await import('../../src/api/fdpApi')
 
     await expect(fetchMeta({ resourceType: 'catalog', id: 'abc' })).rejects.toThrow(
       "Operation 'getCatalogMeta' is not offered",
@@ -180,7 +180,7 @@ describe('resource operations', () => {
         paths: { '/meta': { get: { operationId: 'getFAIR Data PointMeta' } } },
       }),
     )
-    const { fetchMeta } = await import('../../src/composables/fdpApi')
+    const { fetchMeta } = await import('../../src/api/fdpApi')
 
     await expect(fetchMeta(null)).rejects.toThrow('No GET / operation is offered')
     expect(handleRequest).not.toHaveBeenCalled()
@@ -198,7 +198,7 @@ describe('current-user and uuid user operations', () => {
   it('fetchUser reads the current user or a user by uuid', async () => {
     const mockFetch = mockApiFetch(okJson())
     vi.stubGlobal('fetch', mockFetch)
-    const { fetchUser } = await import('../../src/composables/fdpApi')
+    const { fetchUser } = await import('../../src/api/fdpApi')
 
     await fetchUser()
     await fetchUser(uuid)
@@ -211,7 +211,7 @@ describe('current-user and uuid user operations', () => {
   it('updateUser writes the current user profile or a user by uuid', async () => {
     const mockFetch = mockApiFetch(okJson())
     vi.stubGlobal('fetch', mockFetch)
-    const { updateUser } = await import('../../src/composables/fdpApi')
+    const { updateUser } = await import('../../src/api/fdpApi')
     const profile = {
       firstName: 'Albert',
       lastName: 'Einstein',
@@ -234,7 +234,7 @@ describe('current-user and uuid user operations', () => {
   it('updateUserPassword writes the current user password or a user password by uuid', async () => {
     const mockFetch = mockApiFetch(okJson())
     vi.stubGlobal('fetch', mockFetch)
-    const { updateUserPassword } = await import('../../src/composables/fdpApi')
+    const { updateUserPassword } = await import('../../src/api/fdpApi')
 
     await updateUserPassword('secret')
     await updateUserPassword('secret', uuid)

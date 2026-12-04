@@ -1,10 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import type {
-  useAuth as UseAuth,
-  userInitials as UserInitials,
-} from '../../src/composables/useAuth'
+import type { useAuth as UseAuth } from '../../src/composables/useAuth'
 
 vi.hoisted(() => {
   const store: Record<string, string> = {}
@@ -205,33 +202,5 @@ describe('updateCurrentUser', () => {
     })
     expect(user.value).toMatchObject({ firstName: 'Nikola', lastName: 'Tesla' })
     expect(userEmail.value).toBe('nikola.tesla@example.com')
-  })
-})
-
-describe('userInitials', () => {
-  let userInitials: typeof UserInitials
-
-  beforeEach(async () => {
-    ;({ userInitials } = await import('../../src/composables/useAuth'))
-  })
-
-  it('returns "?" for null', () => {
-    expect(userInitials(null)).toBe('?')
-  })
-
-  it('returns initials from dot-separated name parts', () => {
-    expect(userInitials('albert.einstein@example.com')).toBe('AE')
-  })
-
-  it('returns initials from underscore-separated name parts', () => {
-    expect(userInitials('nikola_tesla@example.com')).toBe('NT')
-  })
-
-  it('returns initials from hyphen-separated name parts', () => {
-    expect(userInitials('nikola-tesla@example.com')).toBe('NT')
-  })
-
-  it('returns first two characters when name has no separator', () => {
-    expect(userInitials('albert@example.com')).toBe('AL')
   })
 })

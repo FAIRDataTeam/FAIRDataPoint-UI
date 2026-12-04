@@ -1,6 +1,6 @@
 import { computed, type Ref } from 'vue'
-import { deleteOperationId, type ResourceIdentifier } from './fdpApi'
-import { isOperationOffered } from './apiDocs'
+import { deleteOperationId, type ResourceIdentifier } from '../api/fdpApi'
+import { isOperationOffered } from '../api/apiDocs'
 import { useAuth } from './useAuth'
 
 /** Whether to show Delete: admins only, as the backend requires, and never on the root. */

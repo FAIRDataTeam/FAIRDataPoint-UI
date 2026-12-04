@@ -1,17 +1,17 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { effectScope, nextTick, ref, type EffectScope } from 'vue'
 import { useMeta } from '../../src/composables/useMeta'
-import { fetchMeta, type ResourceMeta } from '../../src/composables/fdpApi'
+import { fetchMeta, type ResourceMeta } from '../../src/api/fdpApi'
 
 const auth = vi.hoisted(() => ({ isLoggedIn: { value: false }, isAdmin: { value: false } }))
 const offered = vi.hoisted(() => new Set<string>())
 
-vi.mock('../../src/composables/fdpApi', () => ({
+vi.mock('../../src/api/fdpApi', () => ({
   fetchMeta: vi.fn(),
   putOperationId: async (resource: { resourceType: string } | null) =>
     resource ? `put${resource.resourceType}` : null,
 }))
-vi.mock('../../src/composables/apiDocs', () => ({
+vi.mock('../../src/api/apiDocs', () => ({
   isOperationOffered: (operationId: string) => offered.has(operationId),
 }))
 vi.mock('../../src/composables/useAuth', async () => {

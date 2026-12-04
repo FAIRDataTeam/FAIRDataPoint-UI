@@ -14,7 +14,7 @@ vi.mock('@/composables/useAuth', () => ({
 
 const isOperationOffered = vi.fn()
 
-vi.mock('@/composables/apiDocs', () => ({
+vi.mock('@/api/apiDocs', () => ({
   apiDocsReady: Promise.resolve(),
   isOperationOffered,
 }))

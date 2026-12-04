@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
-import { fetchUser, updateUser, updateUserPassword } from '../composables/fdpApi'
 import {
   createUser,
   createUserAvailable,
+  fetchUser,
   putUserPasswordAvailable,
   putUserAvailable,
-} from '../composables/useUsers'
+  updateUser,
+  updateUserPassword,
+} from '../api/fdpApi'
 import { useAuth, type User } from '../composables/useAuth'
 import UserProfileFields from '../components/UserProfileFields.vue'
-import { isValidEmail } from '../composables/formUtils'
+import { isValidEmail } from '../utils/formUtils'
 
 const route = useRoute()
 const router = useRouter()

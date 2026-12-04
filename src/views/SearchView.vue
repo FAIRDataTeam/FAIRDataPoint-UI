@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref, watch, computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { internalHref } from '../composables/urlUtils'
-import { searchResources } from '../composables/fdpApi'
+import { internalHref } from '../utils/urlUtils'
+import { searchResources } from '../api/fdpApi'
 
 type SearchResult = {
   uri: string

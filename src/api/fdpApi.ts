@@ -1,4 +1,5 @@
-import { bindOperation, getOperationId, type OperationBinding } from './apiDocs'
+import { computed } from 'vue'
+import { bindOperation, getOperationId, isOperationOffered, type OperationBinding } from './apiDocs'
 import { authHeaders, request } from './fetchUtils'
 
 /**
@@ -90,6 +91,12 @@ export async function deleteResource({
   await request(url, { method })
 }
 
+/**
+ * Whether the FDP advertises full-text search.
+ * Controls the header search box; the /search route guard checks the same operation.
+ */
+export const searchAvailable = computed(() => isOperationOffered('search_1'))
+
 /** Searches resources via the FDP full-text search endpoint. */
 // TODO: currently limited to the first 20 results; consider pagination or a larger page size.
 export async function searchResources(query: string): Promise<unknown[]> {
@@ -106,6 +113,21 @@ export async function searchResources(query: string): Promise<unknown[]> {
   if (!response.ok) throw new Error(`Search failed (HTTP ${response.status})`)
   return response.json() as Promise<unknown[]>
 }
+
+/** Drives the "Users" menu link; the /users route guard checks the same operation. */
+export const getUsersAvailable = computed(() => isOperationOffered('getUsers'))
+
+/** Drives create-user UI; the /users/create route guard checks the same operation. */
+export const createUserAvailable = computed(() => isOperationOffered('createUser'))
+
+/** Controls whether the per-user delete button is shown. */
+export const deleteUserAvailable = computed(() => isOperationOffered('deleteUser'))
+
+// Save buttons are shown only when the matching current-user/admin update operation is advertised.
+export const putUserAvailable = (isCurrentUser: boolean) =>
+  isOperationOffered(isCurrentUser ? 'putUserCurrent' : 'putUser')
+export const putUserPasswordAvailable = (isCurrentUser: boolean) =>
+  isOperationOffered(isCurrentUser ? 'putUserCurrentPassword' : 'putUserPassword')
 
 /** Lists all users registered on the FDP. */
 export async function fetchUsers(): Promise<unknown[]> {

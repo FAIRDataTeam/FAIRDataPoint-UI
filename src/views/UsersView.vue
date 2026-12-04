@@ -1,13 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
-import {
-  fetchUsers,
-  deleteUser,
-  createUserAvailable,
-  deleteUserAvailable,
-} from '../composables/useUsers'
-import { avatarColor } from '../composables/useAuth'
+import { fetchUsers, deleteUser, createUserAvailable, deleteUserAvailable } from '../api/fdpApi'
+import { avatarColor } from '../utils/avatar'
 import type { User } from '../composables/useAuth'
 import IconTrash from '../assets/icons/trash.svg?component'
 
