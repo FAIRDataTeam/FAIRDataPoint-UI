@@ -1332,3 +1332,21 @@ pre.raw-content code {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+.shape-form__input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  border-bottom: 2px solid #ababab;
+  outline: none;
+  padding: var(--fdp-space-1) 0;
+  font: inherit;
+  background: none;
+  color: var(--fdp-color-text);
+  resize: vertical;
+}
+
+.shape-form__input:focus {
+  border-bottom-color: var(--fdp-color-link);
+}
