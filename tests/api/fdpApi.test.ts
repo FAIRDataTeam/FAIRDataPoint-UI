@@ -151,7 +151,7 @@ describe('resource operations', () => {
   it('puts the root through the PUT advertised for /', async () => {
     const mockFetch = mockApiFetch(async () => ({ ok: true }), {
       openapi: '3.0.1',
-      paths: { '/': { put: { operationId: 'putFAIR Data Point' } } },
+      paths: { '/': { put: { operationId: 'mockRootPutOperation' } } },
     })
     vi.stubGlobal('fetch', mockFetch)
     const { putResource } = await import('../../src/api/fdpApi')

@@ -45,11 +45,11 @@ const formShown = computed(
     shapeFields.value.length > 0,
 )
 
-const values = ref<FormValues>({})
+const formValues = ref<FormValues>({})
 
 // Another resource starts from empty values.
 watch(currentNodeUri, () => {
-  values.value = {}
+  formValues.value = {}
 })
 
 // Shapes load one by one: fill in fields as they appear, without touching what was typed.
@@ -57,8 +57,8 @@ watch(
   shapeFields,
   (fields) => {
     if (!currentNodeUri.value) return
-    const newFields = fields.filter((field) => !(field.path in values.value))
-    Object.assign(values.value, readTextValues(quads.value, currentNodeUri.value, newFields))
+    const newFields = fields.filter((field) => !(field.path in formValues.value))
+    Object.assign(formValues.value, readTextValues(quads.value, currentNodeUri.value, newFields))
   },
   { immediate: true },
 )
@@ -73,8 +73,8 @@ async function handleSave() {
   saveError.value = null
   saving.value = true
   try {
-    const graph = buildUpdatedGraph(quads.value, currentNodeUri.value, values.value)
-    await putResource(resource.value, writeTurtle(graph))
+    const updatedGraph = buildUpdatedGraph(quads.value, currentNodeUri.value, formValues.value)
+    await putResource(resource.value, writeTurtle(updatedGraph))
     // Stay put if another resource was opened meanwhile.
     if (resourceUri.value === savedUri) await router.push(resourcePath.value)
   } catch (err) {
@@ -104,36 +104,25 @@ async function handleSave() {
     <main class="page-container">
       <p v-if="error || metaError" class="alert alert-danger">Error: {{ error ?? metaError }}</p>
       <p v-else-if="loading || !loaded">Loading…</p>
-      <template v-else>
-        <h1 class="resource-title">Edit {{ title ?? resourceLabel(resourceUri) }}</h1>
-        <form
-          v-if="formShown && currentNodeUri"
-          id="resource-edit-form"
-          @submit.prevent="handleSave"
-        >
-          <fieldset class="resource-edit-fields" :disabled="saving">
-            <ShapeForm
-              v-model="values"
-              :fields="shapeFields"
-              :store="quads"
-              :subject-uri="currentNodeUri"
-            />
-          </fieldset>
-          <p v-if="saveError" class="alert alert-danger">Could not save: {{ saveError }}</p>
-        </form>
-      </template>
-      <div class="resource-edit-actions">
-        <button
-          v-if="formShown"
-          type="submit"
-          form="resource-edit-form"
-          class="user-form__btn"
-          :disabled="saving"
-        >
-          {{ saving ? 'Saving…' : 'Save' }}
-        </button>
-        <router-link :to="resourcePath" class="text-link">Cancel</router-link>
-      </div>
+      <h1 v-else class="resource-title">Edit {{ title ?? resourceLabel(resourceUri) }}</h1>
+      <form v-if="formShown && currentNodeUri" @submit.prevent="handleSave">
+        <fieldset class="resource-edit-fields" :disabled="saving">
+          <ShapeForm
+            v-model="formValues"
+            :fields="shapeFields"
+            :store="quads"
+            :subject-uri="currentNodeUri"
+          />
+        </fieldset>
+        <p v-if="saveError" class="alert alert-danger">Could not save: {{ saveError }}</p>
+        <div class="resource-edit-actions">
+          <button type="submit" class="user-form__btn" :disabled="saving">
+            {{ saving ? 'Saving…' : 'Save' }}
+          </button>
+          <router-link :to="resourcePath" class="text-link">Cancel</router-link>
+        </div>
+      </form>
+      <router-link v-else :to="resourcePath" class="text-link">Cancel</router-link>
     </main>
   </div>
 </template>

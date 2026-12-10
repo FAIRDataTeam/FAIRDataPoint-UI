@@ -73,13 +73,13 @@ export function buildUpdatedGraph(store: Store, subjectUri: string, values: Form
     graph.removeQuads(graph.getQuads(container, null, null, null))
   }
   // Profile link and its label (enhanceWithResourceDefinition); other conformsTo links are stored.
-  const profiles = graph
+  const generatedProfiles = graph
     .getObjects(subject, DCT_CONFORMS_TO, null)
     .filter(
       (object) =>
         isGeneratedProfileUri(object.value) && graph.countQuads(object, RDFS_LABEL, null, null) > 0,
     )
-  for (const profile of profiles) {
+  for (const profile of generatedProfiles) {
     graph.removeQuads(graph.getQuads(subject, DCT_CONFORMS_TO, profile, null))
     graph.removeQuads(graph.getQuads(profile, RDFS_LABEL, null, null))
   }
