@@ -13,6 +13,7 @@ import {
   getNodeRefs,
   uriLabel,
   getMetadataRows,
+  getShapeFields,
 } from '../../src/utils/rdfUtils'
 import {
   DCT_TITLE,
@@ -366,6 +367,69 @@ describe('getMetadataRows', () => {
     const { rows } = getMetadataRows(store, BASE_URI, [])
     expect(find(rows, DCT_CONFORMS_TO)).toMatchObject({
       values: [{ href: `${BASE_URI}/profile/1`, internal: true }],
+    })
+  })
+})
+
+describe('getShapeFields', () => {
+  const resource = parseTurtle(`
+    @prefix dcat: <http://www.w3.org/ns/dcat#> .
+    <http://example.org/catalog/1> a dcat:Catalog .
+  `)
+  const shapePrefixes = `
+    @prefix sh: <http://www.w3.org/ns/shacl#> .
+    @prefix dash: <http://datashapes.org/dash#> .
+    @prefix dcat: <http://www.w3.org/ns/dcat#> .
+    @prefix dct: <http://purl.org/dc/terms/> .
+  `
+
+  it('returns the properties of shapes targeting the resource, in shacl:order', () => {
+    const shapes = parseTurtle(`${shapePrefixes}
+      <http://example.org/CatalogShape> a sh:NodeShape ;
+        sh:targetClass dcat:Catalog ;
+        sh:property [ sh:path dct:description ; sh:order 2 ; dash:editor dash:TextAreaEditor ] ,
+          [ sh:path dct:title ; sh:name "title" ; sh:order 1 ; dash:editor dash:TextFieldEditor ] .
+      <http://example.org/DatasetShape> a sh:NodeShape ;
+        sh:targetClass dcat:Dataset ;
+        sh:property [ sh:path dcat:keyword ; sh:order 0 ] .
+    `)
+    const fields = getShapeFields(resource, 'http://example.org/catalog/1', [shapes])
+    expect(fields.map(({ path, label, editor }) => ({ path, label, editor }))).toEqual([
+      { path: DCT_TITLE, label: 'title', editor: 'http://datashapes.org/dash#TextFieldEditor' },
+      { path: DCT_DESCRIPTION, label: null, editor: 'http://datashapes.org/dash#TextAreaEditor' },
+    ])
+  })
+
+  it('keeps the editor of a superseded property when the lower order has none', () => {
+    const shapes = parseTurtle(`${shapePrefixes}
+      <http://example.org/ResourceShape> a sh:NodeShape ;
+        sh:targetClass dcat:Catalog ;
+        sh:property [ sh:path dct:title ; sh:order 5 ; dash:editor dash:TextFieldEditor ] .
+      <http://example.org/CatalogShape> a sh:NodeShape ;
+        sh:targetClass dcat:Catalog ;
+        sh:property [ sh:path dct:title ; sh:order 1 ] .
+    `)
+    const [title] = getShapeFields(resource, 'http://example.org/catalog/1', [shapes])
+    expect(title).toMatchObject({ order: 1, editor: 'http://datashapes.org/dash#TextFieldEditor' })
+  })
+
+  it('merges the same way whichever shape document loads first', () => {
+    const resourceShape = parseTurtle(`${shapePrefixes}
+      <http://example.org/ResourceShape> a sh:NodeShape ;
+        sh:targetClass dcat:Catalog ;
+        sh:property [ sh:path dct:title ; sh:order 5 ; dash:editor dash:TextFieldEditor ] .
+    `)
+    const catalogShape = parseTurtle(`${shapePrefixes}
+      <http://example.org/CatalogShape> a sh:NodeShape ;
+        sh:targetClass dcat:Catalog ;
+        sh:property [ sh:path dct:title ; sh:order 1 ] .
+    `)
+    const subject = 'http://example.org/catalog/1'
+    const fields = getShapeFields(resource, subject, [resourceShape, catalogShape])
+    expect(getShapeFields(resource, subject, [catalogShape, resourceShape])).toEqual(fields)
+    expect(fields[0]).toMatchObject({
+      order: 1,
+      editor: 'http://datashapes.org/dash#TextFieldEditor',
     })
   })
 })

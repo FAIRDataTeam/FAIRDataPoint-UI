@@ -1,12 +1,24 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { DataFactory } from 'n3'
 import { useResourceView } from '../composables/useResourceView'
 import { useMeta } from '../composables/useMeta'
 import { internalHref } from '../utils/urlUtils'
+import { predicateLabel } from '../utils/shaclFallback'
 
-const { loading, error, resource, resourceUri, title, breadcrumbs, resourceLabel } =
-  useResourceView()
+const {
+  loading,
+  error,
+  resource,
+  resourceUri,
+  currentNodeUri,
+  quads,
+  title,
+  breadcrumbs,
+  resourceLabel,
+  shapeFields,
+} = useResourceView()
 const { canEdit, loaded, error: metaError } = useMeta(resource)
 const router = useRouter()
 
@@ -20,6 +32,22 @@ watch(
   },
   { immediate: true },
 )
+
+/** The field's current values as text; a nested node shows its literals. */
+function valueTexts(path: string): string[] {
+  if (!currentNodeUri.value) return []
+  const store = quads.value
+  const { namedNode } = DataFactory
+  return store.getObjects(namedNode(currentNodeUri.value), namedNode(path), null).map((term) =>
+    term.termType === 'BlankNode'
+      ? store
+          .getObjects(term, null, null)
+          .filter((object) => object.termType === 'Literal')
+          .map((literal) => literal.value)
+          .join(', ')
+      : term.value,
+  )
+}
 </script>
 
 <template>
@@ -42,6 +70,14 @@ watch(
       <template v-else>
         <h1 class="resource-title">Edit {{ title ?? resourceLabel(resourceUri) }}</h1>
         <p>Editing is not implemented yet.</p>
+        <section v-if="shapeFields.length > 0" class="metadata-table">
+          <div v-for="field in shapeFields" :key="field.path" class="metadata-row">
+            <div class="metadata-label">{{ predicateLabel(field.path) }}</div>
+            <div class="metadata-value">
+              <div v-for="(text, index) in valueTexts(field.path)" :key="index">{{ text }}</div>
+            </div>
+          </div>
+        </section>
       </template>
       <router-link :to="resourcePath" class="text-link">Cancel</router-link>
     </main>
