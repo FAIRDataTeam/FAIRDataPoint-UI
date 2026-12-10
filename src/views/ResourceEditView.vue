@@ -35,6 +35,9 @@ watch(
   { immediate: true },
 )
 
+// Fields without a dash:editor are only for viewing, as in the legacy client.
+const editableFields = computed(() => shapeFields.value.filter((field) => field.editor !== null))
+
 const formShown = computed(
   () =>
     !error.value &&
@@ -42,7 +45,7 @@ const formShown = computed(
     !loading.value &&
     loaded.value &&
     currentNodeUri.value !== null &&
-    shapeFields.value.length > 0,
+    editableFields.value.length > 0,
 )
 
 const formValues = ref<FormValues>({})
@@ -109,7 +112,7 @@ async function handleSave() {
         <fieldset class="resource-edit-fields" :disabled="saving">
           <ShapeForm
             v-model="formValues"
-            :fields="shapeFields"
+            :fields="editableFields"
             :store="quads"
             :subject-uri="currentNodeUri"
           />
