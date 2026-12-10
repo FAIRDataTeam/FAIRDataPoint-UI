@@ -104,7 +104,7 @@ async function handleSave() {
     <main class="page-container">
       <p v-if="error || metaError" class="alert alert-danger">Error: {{ error ?? metaError }}</p>
       <p v-else-if="loading || !loaded">Loading…</p>
-      <h1 v-else class="resource-title">Edit {{ title ?? resourceLabel(resourceUri) }}</h1>
+      <h1 v-else class="user-form__title">Edit {{ title ?? resourceLabel(resourceUri) }}</h1>
       <form v-if="formShown && currentNodeUri" @submit.prevent="handleSave">
         <fieldset class="resource-edit-fields" :disabled="saving">
           <ShapeForm

@@ -1347,10 +1347,6 @@ pre.raw-content code {
   margin-top: var(--fdp-space-4);
 }
 
-.shape-form {
-  margin-top: var(--fdp-space-4);
-}
-
 .shape-form__field {
   margin-bottom: 1.5rem;
 }
