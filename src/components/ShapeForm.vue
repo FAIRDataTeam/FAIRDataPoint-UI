@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { DataFactory, type Store } from 'n3'
 import type { ShapeProperty } from '../utils/rdfUtils'
 import { DASH_TEXT_AREA_EDITOR } from '../utils/vocabularies'
@@ -10,7 +11,7 @@ const props = defineProps<{
   store: Store
   subjectUri: string
 }>()
-const values = defineModel<FormValues>({ required: true })
+const formValues = defineModel<FormValues>({ required: true })
 
 /** The current values of a field without an input, as text; a nested node shows its literals. */
 function valueTexts(path: string): string[] {
@@ -25,34 +26,43 @@ function valueTexts(path: string): string[] {
       : term.value,
   )
 }
+
+const fieldLabels = computed(() => props.fields.map((field) => predicateLabel(field.path)))
+const fieldTexts = computed(() => props.fields.map((field) => valueTexts(field.path)))
 </script>
 
 <template>
-  <section class="metadata-table">
-    <div v-for="field in fields" :key="field.path" class="metadata-row">
-      <div class="metadata-label">{{ predicateLabel(field.path) }}</div>
-      <div class="metadata-value">
-        <template v-if="isTextField(field) && values[field.path]">
-          <template v-for="(termValue, index) in values[field.path]" :key="index">
-            <textarea
-              v-if="field.editor === DASH_TEXT_AREA_EDITOR"
-              v-model="termValue.value"
-              class="shape-form__input"
-              rows="4"
-              :aria-label="predicateLabel(field.path)"
-            />
-            <input
-              v-else
-              v-model="termValue.value"
-              class="shape-form__input"
-              :aria-label="predicateLabel(field.path)"
-            />
-          </template>
+  <div class="shape-form">
+    <div v-for="(field, fieldIndex) in fields" :key="field.path" class="shape-form__field">
+      <template v-if="isTextField(field) && formValues[field.path]">
+        <label :for="`shape-form-${fieldIndex}`" class="shape-form__label">{{
+          fieldLabels[fieldIndex]
+        }}</label>
+        <template v-for="(termValue, index) in formValues[field.path]" :key="index">
+          <textarea
+            v-if="field.editor === DASH_TEXT_AREA_EDITOR"
+            :id="index === 0 ? `shape-form-${fieldIndex}` : undefined"
+            v-model="termValue.value"
+            class="shape-form__input"
+            rows="4"
+            :aria-label="fieldLabels[fieldIndex]"
+          />
+          <input
+            v-else
+            :id="index === 0 ? `shape-form-${fieldIndex}` : undefined"
+            v-model="termValue.value"
+            class="shape-form__input"
+            :aria-label="fieldLabels[fieldIndex]"
+          />
         </template>
-        <template v-else>
-          <div v-for="(text, index) in valueTexts(field.path)" :key="index">{{ text }}</div>
-        </template>
-      </div>
+      </template>
+      <template v-else>
+        <span class="shape-form__label">{{ fieldLabels[fieldIndex] }}</span>
+        <div v-for="(text, index) in fieldTexts[fieldIndex]" :key="index" class="shape-form__text">
+          {{ text }}
+        </div>
+        <div v-if="fieldTexts[fieldIndex]?.length === 0" class="shape-form__text">Not set</div>
+      </template>
     </div>
-  </section>
+  </div>
 </template>

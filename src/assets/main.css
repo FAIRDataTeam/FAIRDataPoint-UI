@@ -1347,6 +1347,26 @@ pre.raw-content code {
   margin-top: var(--fdp-space-4);
 }
 
+.shape-form {
+  margin-top: var(--fdp-space-4);
+}
+
+.shape-form__field {
+  margin-bottom: 1.5rem;
+}
+
+.shape-form__label {
+  display: block;
+  font-size: var(--fdp-font-size-sm);
+  font-weight: 600;
+  margin-bottom: var(--fdp-space-1);
+}
+
+.shape-form__text {
+  padding: var(--fdp-space-1) 0;
+  color: var(--fdp-color-muted);
+}
+
 .shape-form__input {
   display: block;
   width: 100%;
