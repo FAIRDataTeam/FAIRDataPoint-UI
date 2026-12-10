@@ -82,6 +82,17 @@ export async function fetchMembers(resource: ResourceIdentifier): Promise<Resour
   return response.json() as Promise<ResourceMember[]>
 }
 
+/** Replaces a resource's stored metadata with the given Turtle; pass null for the root. */
+export async function putResource(resource: ResourceIdentifier, turtle: string): Promise<void> {
+  const operationId = await putOperationId(resource)
+  if (operationId === null) throw new Error("This FDP's api-docs offer no PUT for the root")
+  const { url, method } = await bindOperation(
+    operationId,
+    resource ? { uuid: resource.id } : undefined,
+  )
+  await request(url, { method, headers: { 'Content-Type': 'text/turtle' }, body: turtle })
+}
+
 /** Deletes a typed resource; the backend also deletes everything in it. */
 export async function deleteResource({
   resourceType,

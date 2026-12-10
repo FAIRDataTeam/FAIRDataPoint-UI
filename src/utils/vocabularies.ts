@@ -129,6 +129,9 @@ export const SIO_IS_RELATED_TO = `${SIO}SIO_000332`
 
 // DASH
 export const DASH_VIEWER = `${DASH}viewer`
+export const DASH_EDITOR = `${DASH}editor`
+export const DASH_TEXT_FIELD_EDITOR = `${DASH}TextFieldEditor`
+export const DASH_TEXT_AREA_EDITOR = `${DASH}TextAreaEditor`
 export const DASH_LABEL_VIEWER = `${DASH}LabelViewer`
 export const DASH_URI_VIEWER = `${DASH}URIViewer`
 

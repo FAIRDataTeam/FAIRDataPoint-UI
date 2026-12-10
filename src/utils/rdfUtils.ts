@@ -1,4 +1,4 @@
-import { Store, Parser, DataFactory } from 'n3'
+import { Store, Parser, Writer, DataFactory } from 'n3'
 import type { Literal, Term } from 'n3'
 import {
   DCT_TITLE,
@@ -26,6 +26,7 @@ import {
   SIO_IS_RELATED_TO,
   DASH_URI_VIEWER,
   DASH_VIEWER,
+  DASH_EDITOR,
   SHACL_IRI,
   SHACL_NODE_SHAPE,
   SHACL_TARGET_CLASS,
@@ -62,11 +63,12 @@ export type MetadataRow = {
   blankNodes?: BlankNodeProperty[][]
 }
 
-type ShapeProperty = {
+export type ShapeProperty = {
   path: string
   label: string | null
   order: number
   viewer: string | null
+  editor: string | null
   nodeKind: string | null
 }
 
@@ -162,6 +164,11 @@ export function uriLabel(store: Store, uri: string): string {
 /** Parses a Turtle string into an N3 Store. */
 export function parseTurtle(turtle: string): Store {
   return new Store(new Parser().parse(turtle))
+}
+
+/** Writes an N3 Store as a Turtle string. */
+export function writeTurtle(store: Store): string {
+  return new Writer().quadsToString(store.getQuads(null, null, null, null))
 }
 
 // --- Primary subject detection ---
@@ -370,9 +377,10 @@ function readShapeProperty(shapeGraph: Store, propTerm: Term): ShapeProperty | n
   const orderStr = getObjectLiteral(shapeGraph, propTerm, SHACL_ORDER)
   const order = orderStr ? parseInt(orderStr, 10) : Number.MAX_SAFE_INTEGER
   const viewer = getObjectNamedNode(shapeGraph, propTerm, DASH_VIEWER)
+  const editor = getObjectNamedNode(shapeGraph, propTerm, DASH_EDITOR)
   const nodeKind = getObjectNamedNode(shapeGraph, propTerm, SHACL_NODE_KIND)
 
-  return { path, label, order, viewer, nodeKind }
+  return { path, label, order, viewer, editor, nodeKind }
 }
 
 /**
@@ -410,21 +418,33 @@ function getShapePropertyMap(
         const prop = readShapeProperty(shapeGraph, propTerm)
         if (!prop) continue
 
-        // Lower order wins; if the new entry lacks a field, preserve it from the superseded one.
+        // Lower order wins; fields it lacks come from the other entry, whichever loaded first.
         const existing = map.get(prop.path)
-        if (!existing || prop.order < existing.order) {
-          map.set(prop.path, {
-            path: prop.path,
-            label: prop.label ?? existing?.label ?? null,
-            order: prop.order,
-            viewer: prop.viewer ?? existing?.viewer ?? null,
-            nodeKind: prop.nodeKind ?? existing?.nodeKind ?? null,
-          })
-        }
+        const [winner, other] =
+          !existing || prop.order < existing.order ? [prop, existing] : [existing, prop]
+        map.set(prop.path, {
+          path: prop.path,
+          label: winner.label ?? other?.label ?? null,
+          order: winner.order,
+          viewer: winner.viewer ?? other?.viewer ?? null,
+          editor: winner.editor ?? other?.editor ?? null,
+          nodeKind: winner.nodeKind ?? other?.nodeKind ?? null,
+        })
       }
     }
   }
   return map
+}
+
+/** The shape's properties for the resource's types, in shacl:order. */
+export function getShapeFields(
+  resourceStore: Store,
+  subjectUri: string | null,
+  shapeGraphs: Store[],
+): ShapeProperty[] {
+  return [...getShapePropertyMap(resourceStore, subjectUri, shapeGraphs).values()].sort(
+    (a, b) => a.order - b.order,
+  )
 }
 
 // --- Metadata rows ---

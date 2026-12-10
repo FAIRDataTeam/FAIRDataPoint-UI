@@ -11,6 +11,7 @@ import {
   getParentUri,
   getChildSections,
   getMetadataRows,
+  getShapeFields,
   uriLabel,
 } from '../utils/rdfUtils'
 import { useRdfLoader, type ChildSummary } from './useRdfLoader'
@@ -90,6 +91,10 @@ export function useResourceView() {
     getMetadataRows(quads.value, currentNodeUri.value, Object.values(shapeGraphs.value)),
   )
 
+  const shapeFields = computed(() =>
+    getShapeFields(quads.value, currentNodeUri.value, Object.values(shapeGraphs.value)),
+  )
+
   const metadataRows = computed(() => allMetadataRows.value.rows)
   const unknownMetadataRows = computed(() => allMetadataRows.value.unknownRows)
 
@@ -151,6 +156,7 @@ export function useResourceView() {
     quads,
     metadataRows,
     unknownMetadataRows,
+    shapeFields,
     childSections,
     childSummaries,
     resourceLabel,
