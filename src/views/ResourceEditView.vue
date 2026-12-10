@@ -122,7 +122,9 @@ async function handleSave() {
           <button type="submit" class="user-form__btn" :disabled="saving">
             {{ saving ? 'Saving…' : 'Save' }}
           </button>
-          <router-link :to="resourcePath" class="text-link">Cancel</router-link>
+          <router-link :to="resourcePath" class="user-form__btn user-form__btn--secondary"
+            >Cancel</router-link
+          >
         </div>
       </form>
       <router-link v-else :to="resourcePath" class="text-link">Cancel</router-link>

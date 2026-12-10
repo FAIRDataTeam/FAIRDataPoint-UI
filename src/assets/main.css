@@ -1333,6 +1333,20 @@ pre.raw-content code {
   cursor: not-allowed;
 }
 
+.user-form__btn--secondary {
+  background: var(--fdp-color-surface);
+  color: var(--fdp-color-link);
+  border: 1px solid var(--fdp-color-link);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.user-form__btn--secondary:hover:not(:disabled) {
+  background: #f3f8fd;
+  color: var(--fdp-color-link-hover);
+}
+
 .resource-edit-fields {
   min-width: 0;
   margin: 0;
@@ -1343,7 +1357,7 @@ pre.raw-content code {
 .resource-edit-actions {
   display: flex;
   align-items: center;
-  gap: var(--fdp-space-4);
+  gap: var(--fdp-space-3);
   margin-top: var(--fdp-space-4);
 }
 
