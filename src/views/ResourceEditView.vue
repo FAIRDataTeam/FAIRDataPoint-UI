@@ -111,12 +111,14 @@ async function handleSave() {
           id="resource-edit-form"
           @submit.prevent="handleSave"
         >
-          <ShapeForm
-            v-model="values"
-            :fields="shapeFields"
-            :store="quads"
-            :subject-uri="currentNodeUri"
-          />
+          <fieldset class="resource-edit-fields" :disabled="saving">
+            <ShapeForm
+              v-model="values"
+              :fields="shapeFields"
+              :store="quads"
+              :subject-uri="currentNodeUri"
+            />
+          </fieldset>
           <p v-if="saveError" class="alert alert-danger">Could not save: {{ saveError }}</p>
         </form>
       </template>

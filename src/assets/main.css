@@ -1333,6 +1333,13 @@ pre.raw-content code {
   cursor: not-allowed;
 }
 
+.resource-edit-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
 .resource-edit-actions {
   display: flex;
   align-items: center;
