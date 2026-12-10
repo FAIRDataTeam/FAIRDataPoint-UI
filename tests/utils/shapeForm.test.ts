@@ -60,7 +60,9 @@ describe('buildUpdatedGraph', () => {
     store.getObjects(namedNode(subjectUri), namedNode(path), null)
 
   it('leaves out the parts the backend adds to every GET, keeping the stored ones', () => {
-    const root = 'http://example.org'
+    // The base URL in the test config.
+    const root = 'http://localhost'
+    const otherProfile = 'https://other.example.org/profile/0d7c3d3e-8f0a-4f43-9f4c-3c1b2e5d6a7f'
     const store = parseTurtle(`
       @prefix dct: <http://purl.org/dc/terms/> .
       @prefix dcat: <http://www.w3.org/ns/dcat#> .
@@ -69,18 +71,23 @@ describe('buildUpdatedGraph', () => {
       @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
       <${root}> dct:title "Root" ;
         fdp:metadataCatalog <${root}/catalog/1> ;
-        dct:conformsTo <${root}/profile/77aaad6a-0136-4c6e-88b9-07ffccd0ee4c>, <https://example.org/standard> ;
+        dct:conformsTo <${root}/profile/77aaad6a-0136-4c6e-88b9-07ffccd0ee4c>, <${otherProfile}>,
+          <https://example.org/standard> ;
         fdp:fdpSoftwareVersion "FDP:v1" ;
         dcat:endpointURL <${root}> ;
         dcat:endpointDescription <${root}/v3/api-docs> .
       <${root}/profile/77aaad6a-0136-4c6e-88b9-07ffccd0ee4c> rdfs:label "Root Profile" .
+      <${otherProfile}> rdfs:label "Other Profile" .
       <${root}/catalog/> a ldp:DirectContainer ;
         dct:title "Catalogs" ;
         ldp:membershipResource <${root}> ;
         ldp:contains <${root}/catalog/1> .
     `)
     const graph = buildUpdatedGraph(store, root, {})
-    expect(graph.getSubjects(null, null, null).map(({ value }) => value)).toEqual([root])
+    expect(graph.getSubjects(null, null, null).map(({ value }) => value)).toEqual([
+      root,
+      otherProfile,
+    ])
     expect(graph.getPredicates(namedNode(root), null, null).map(({ value }) => value)).toEqual([
       DCT_TITLE,
       FDP_METADATA_CATALOG,
@@ -88,6 +95,7 @@ describe('buildUpdatedGraph', () => {
       DCAT_ENDPOINT_DESCRIPTION,
     ])
     expect(objectsOf(graph, root, DCT_CONFORMS_TO).map(({ value }) => value)).toEqual([
+      otherProfile,
       'https://example.org/standard',
     ])
   })

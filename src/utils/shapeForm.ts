@@ -1,5 +1,6 @@
 import { DataFactory, Store, type Literal, type Term } from 'n3'
 import type { ShapeProperty } from './rdfUtils'
+import { getBaseUrl } from './urlUtils'
 import {
   DASH_TEXT_AREA_EDITOR,
   DASH_TEXT_FIELD_EDITOR,
@@ -52,8 +53,11 @@ function toLiteral({ value, originalTerm }: TermValue): Literal {
   return literal(value, originalTerm.language || originalTerm.datatype)
 }
 
-/** The profile URI the backend links on GET: `<persistentUrl>/profile/<uuid>`. */
-const PROFILE_URI = /\/profile\/[0-9a-f-]{36}$/
+/** Whether this is the profile URI the backend links on GET: `<persistentUrl>/profile/<uuid>`. */
+function isGeneratedProfileUri(uri: string): boolean {
+  const prefix = `${getBaseUrl()}/profile/`
+  return uri.startsWith(prefix) && /^[0-9a-f-]{36}$/.test(uri.slice(prefix.length))
+}
 
 /**
  * The graph to PUT: the resource as fetched, with the form's values in place of the old ones.
@@ -73,7 +77,7 @@ export function buildUpdatedGraph(store: Store, subjectUri: string, values: Form
     .getObjects(subject, DCT_CONFORMS_TO, null)
     .filter(
       (object) =>
-        PROFILE_URI.test(object.value) && graph.countQuads(object, RDFS_LABEL, null, null) > 0,
+        isGeneratedProfileUri(object.value) && graph.countQuads(object, RDFS_LABEL, null, null) > 0,
     )
   for (const profile of profiles) {
     graph.removeQuads(graph.getQuads(subject, DCT_CONFORMS_TO, profile, null))
