@@ -1,4 +1,4 @@
-import { Store, Parser, DataFactory } from 'n3'
+import { Store, Parser, Writer, DataFactory } from 'n3'
 import type { Literal, Term } from 'n3'
 import {
   DCT_TITLE,
@@ -164,6 +164,11 @@ export function uriLabel(store: Store, uri: string): string {
 /** Parses a Turtle string into an N3 Store. */
 export function parseTurtle(turtle: string): Store {
   return new Store(new Parser().parse(turtle))
+}
+
+/** Writes an N3 Store as a Turtle string. */
+export function writeTurtle(store: Store): string {
+  return new Writer().quadsToString(store.getQuads(null, null, null, null))
 }
 
 // --- Primary subject detection ---

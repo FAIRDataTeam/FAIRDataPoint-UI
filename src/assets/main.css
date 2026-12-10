@@ -1333,6 +1333,13 @@ pre.raw-content code {
   cursor: not-allowed;
 }
 
+.resource-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--fdp-space-4);
+  margin-top: var(--fdp-space-4);
+}
+
 .shape-form__input {
   display: block;
   width: 100%;

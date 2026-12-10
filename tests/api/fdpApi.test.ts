@@ -72,6 +72,7 @@ describe('resource operations', () => {
       '/access/{uuid}': { get: { operationId: 'getCatalogMembers' } },
       '/custom-status/{uuid}': { get: { operationId: 'getResearchDataMeta' } },
       '/remove/{uuid}': { delete: { operationId: 'deleteCatalog' } },
+      '/replace/{uuid}': { put: { operationId: 'putCatalog' } },
     },
   }
   const meta = { member: { membership: { name: 'Owner' } } }
@@ -132,6 +133,34 @@ describe('resource operations', () => {
       method: 'DELETE',
       headers: expect.any(Object),
     })
+  })
+
+  it('puts Turtle through the advertised update operation', async () => {
+    const mockFetch = mockApiFetch(async () => ({ ok: true }), resourceApiDocs)
+    vi.stubGlobal('fetch', mockFetch)
+    const { putResource } = await import('../../src/api/fdpApi')
+
+    await putResource({ resourceType: 'catalog', id: 'abc' }, '<a> <b> <c> .')
+    expect(mockFetch).toHaveBeenCalledWith('http://localhost/replace/abc', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'text/turtle' },
+      body: '<a> <b> <c> .',
+    })
+  })
+
+  it('puts the root through the PUT advertised for /', async () => {
+    const mockFetch = mockApiFetch(async () => ({ ok: true }), {
+      openapi: '3.0.1',
+      paths: { '/': { put: { operationId: 'putFAIR Data Point' } } },
+    })
+    vi.stubGlobal('fetch', mockFetch)
+    const { putResource } = await import('../../src/api/fdpApi')
+
+    await putResource(null, '<a> <b> <c> .')
+    expect(mockFetch).toHaveBeenCalledWith(
+      'http://localhost/',
+      expect.objectContaining({ method: 'PUT' }),
+    )
   })
 
   it('names the PUT after the prefix, and has none for the root without PUT /', async () => {

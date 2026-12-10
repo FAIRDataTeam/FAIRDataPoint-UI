@@ -5,6 +5,7 @@ import { DataFactory } from 'n3'
 import type { Store } from 'n3'
 import {
   parseTurtle,
+  writeTurtle,
   hasType,
   compactUri,
   formatLiteralValue,
@@ -45,6 +46,23 @@ let catalogStore: Store
 beforeAll(() => {
   rootStore = parseTurtle(readFileSync(resolve(__dirname, '../fixtures/fdp-root.ttl'), 'utf-8'))
   catalogStore = parseTurtle(readFileSync(resolve(__dirname, '../fixtures/catalog.ttl'), 'utf-8'))
+})
+
+describe('writeTurtle', () => {
+  it('writes a store that parses back to the same quads', () => {
+    const store = parseTurtle(`
+      <http://example.org/1> <http://purl.org/dc/terms/title> "Katalog"@de ;
+        <http://www.w3.org/ns/dcat#version> "1.0"^^<http://www.w3.org/2001/XMLSchema#float> ;
+        <http://purl.org/dc/terms/publisher> [ <http://xmlns.com/foaf/0.1/name> "Publisher" ] .
+    `)
+    const roundTripped = parseTurtle(writeTurtle(store))
+    expect(roundTripped.size).toBe(store.size)
+    for (const quad of store.getQuads(null, null, null, null)) {
+      if (quad.object.termType !== 'BlankNode' && quad.subject.termType !== 'BlankNode') {
+        expect(roundTripped.has(quad)).toBe(true)
+      }
+    }
+  })
 })
 
 describe('parseTurtle', () => {
